@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+~$*
+PPCerealAPI.pptx
+Cereal opgavebeskrivelse.pdf
+Cereal Pictures.zip
