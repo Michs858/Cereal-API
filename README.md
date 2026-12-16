@@ -35,6 +35,18 @@ uvicorn main:app --reload
 
 API'et kører som standard på <http://127.0.0.1:8000>. Swagger-dokumentationen findes på <http://127.0.0.1:8000/docs>.
 
+## Frontend
+
+Et enkelt, afhængighedsfrit cereal-katalog ligger i `frontend/`. Det henter data og produktbilleder fra API'et og giver mulighed for at søge, filtrere og sortere produkterne.
+
+Start API'et først, og serv derefter frontend-mappen fra projektmappen i en separat terminal:
+
+```powershell
+python -m http.server 5500 --directory frontend
+```
+
+Åbn <http://127.0.0.1:5500>. Frontendens standardadresse er `http://127.0.0.1:8000`; den kan ændres nederst på siden. API'et tillader browserkald fra `localhost:5500` og `127.0.0.1:5500` til udvikling.
+
 ## Endpoints
 
 - `GET /health` — kontrollerer forbindelsen til databasen.

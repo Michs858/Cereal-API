@@ -9,6 +9,7 @@ import psycopg
 from cereal_images import find_product_image
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Query, Response, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, ConfigDict, Field
@@ -31,6 +32,12 @@ API_USERNAME = os.getenv("API_USERNAME")
 API_PASSWORD = os.getenv("API_PASSWORD")
 
 app = FastAPI(title="Cereal API", version="1.0.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5500", "http://127.0.0.1:5500"],
+    allow_methods=["GET"],
+    allow_headers=["*"],
+)
 
 
 class CerealData(BaseModel):
@@ -340,7 +347,7 @@ def get_cereal_image(cereal_id: int) -> FileResponse:
         raise HTTPException(status_code=404, detail="Cereal not found.")
 
     image_path = find_product_image(cereal["name"])
-    print(f"Image path for cereal '{cereal['name']}': {image_path}")    
+    print(f"Image path for cereal '{cereal['name']}': {image_path}")
     if image_path is None:
         raise HTTPException(status_code=404, detail="Image not found.")
 
