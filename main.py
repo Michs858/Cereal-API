@@ -3,15 +3,16 @@ import os
 import re
 import secrets
 from decimal import Decimal, InvalidOperation
+from pathlib import Path
 from typing import Annotated, Any, Literal
 
 import psycopg
 from cereal_images import find_product_image
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Query, Response, status
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from psycopg.rows import dict_row
 
@@ -32,12 +33,7 @@ API_USERNAME = os.getenv("API_USERNAME")
 API_PASSWORD = os.getenv("API_PASSWORD")
 
 app = FastAPI(title="Cereal API", version="1.0.0")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:5500", "http://127.0.0.1:5500"],
-    allow_methods=["GET"],
-    allow_headers=["*"],
-)
+FRONTEND_DIR = Path(__file__).parent / "frontend"
 
 
 class CerealData(BaseModel):
@@ -223,9 +219,9 @@ def parse_filter(expression: str) -> tuple[str, str, Any]:
     return field, FILTER_OPERATORS[operator], value
 
 
-@app.get("/")
-def root() -> dict[str, str]:
-    return {"message": "Cereal API is running", "docs": "/docs"}
+@app.get("/", response_class=FileResponse, include_in_schema=False)
+def root() -> FileResponse:
+    return FileResponse(FRONTEND_DIR / "index.html")
 
 
 @app.get("/health")
@@ -435,3 +431,10 @@ def delete_cereal(
         raise HTTPException(status_code=404, detail="Cereal not found.")
 
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+app.mount(
+    "/frontend",
+    StaticFiles(directory=FRONTEND_DIR),
+    name="frontend",
+)
