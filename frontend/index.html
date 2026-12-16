@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#f6f3e9">
     <meta name="description" content="Udforsk morgenmadsprodukter og deres næringsindhold.">
     <title>Morgenbordet — Cereal-katalog</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="/frontend/styles.css">
+    <script src="/frontend/app.js" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -15,7 +15,7 @@
         <span class="brand-mark" aria-hidden="true">M</span>
         <span>MORGENBORDET</span>
       </a>
-      <a class="api-link" href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">API-dokumentation <span aria-hidden="true">↗</span></a>
+      <a class="api-link" href="/docs" target="_blank" rel="noreferrer">API-dokumentation <span aria-hidden="true">↗</span></a>
     </header>
 
     <main id="top">
@@ -56,11 +56,6 @@
           <span class="api-indicator" id="api-indicator" aria-hidden="true"></span>
           <span id="api-label">Forbinder til Cereal API</span>
           <button type="button" class="text-button" id="refresh">Hent igen <span aria-hidden="true">↻</span></button>
-          <form id="api-form" class="api-form">
-            <label for="api-url">API-adresse</label>
-            <input id="api-url" type="url" value="http://127.0.0.1:8000" required>
-            <button type="submit">Gem</button>
-          </form>
         </div>
       </section>
     </main>

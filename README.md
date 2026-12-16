@@ -27,25 +27,19 @@ Opret en PostgreSQL-database, fx `cereal_api`, og tilpas `DB_NAME`, `DB_USER` og
 
 For en ny database skal du køre `create_table.sql` mod den database. Hvis du allerede har en ældre `cereal`-tabel uden `id`, skal migrationen `migrations/001_add_cereal_id.sql` køres én gang i stedet. `Table.SQL` er den ældre tabeldefinition og skal ikke bruges til en ny opsætning.
 
-## Start API'et
+## Start API og frontend
+
+Start FastAPI fra projektmappen:
 
 ```powershell
 uvicorn main:app --reload
 ```
 
-API'et kører som standard på <http://127.0.0.1:8000>. Swagger-dokumentationen findes på <http://127.0.0.1:8000/docs>.
+API'et og frontend kører på <http://127.0.0.1:8000>. Åbn adressen for at se frontendens cereal-katalog, eller gå til <http://127.0.0.1:8000/docs> for Swagger-dokumentationen. Frontendens filer ligger i `frontend/` og serveres af FastAPI på samme origin som API'et.
 
 ## Frontend
 
-Et enkelt, afhængighedsfrit cereal-katalog ligger i `frontend/`. Det henter data og produktbilleder fra API'et og giver mulighed for at søge, filtrere og sortere produkterne.
-
-Start API'et først, og serv derefter frontend-mappen fra projektmappen i en separat terminal:
-
-```powershell
-python -m http.server 5500 --directory frontend
-```
-
-Åbn <http://127.0.0.1:5500>. Frontendens standardadresse er `http://127.0.0.1:8000`; den kan ændres nederst på siden. API'et tillader browserkald fra `localhost:5500` og `127.0.0.1:5500` til udvikling.
+Det afhængighedsfrie katalog bruger `GET /cereals` og `GET /cereals/{cereal_id}/image`. Det viser producent, type, billede og næringsinfo og understøtter søgning, filtrering efter type/producent samt sortering. Skrivefunktioner og API-legitimationsoplysninger er ikke inkluderet i frontend.
 
 ## Endpoints
 

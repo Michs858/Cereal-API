@@ -7,22 +7,15 @@ const count = document.querySelector('#results-count');
 const statusMessage = document.querySelector('#status');
 const indicator = document.querySelector('#api-indicator');
 const apiLabel = document.querySelector('#api-label');
-const apiInput = document.querySelector('#api-url');
-const apiForm = document.querySelector('#api-form');
 const refreshButton = document.querySelector('#refresh');
+const apiBase = window.location.origin;
 
 let cereals = [];
-let apiBase = localStorage.getItem('cereal-api-url') || apiInput.value;
-apiInput.value = apiBase;
 
 const manufacturers = {
   A: 'American Home Food Products', G: 'General Mills', K: 'Kellogg’s', N: 'Nabisco',
   P: 'Post', Q: 'Quaker Oats', R: 'Ralston Purina'
 };
-
-function cleanBaseUrl(value) {
-  return value.trim().replace(/\/+$/, '');
-}
 
 function setConnection(connected, message) {
   indicator.classList.toggle('online', connected);
@@ -145,7 +138,6 @@ async function loadCereals() {
   setConnection(false, 'Forbinder til Cereal API…');
   count.textContent = 'Henter sortimentet…';
   refreshButton.disabled = true;
-  apiBase = cleanBaseUrl(apiInput.value);
   try {
     const response = await fetch(`${apiBase}/cereals`);
     if (!response.ok) throw new Error(`API’et svarede med status ${response.status}.`);
@@ -160,7 +152,7 @@ async function loadCereals() {
     grid.replaceChildren();
     count.textContent = 'Sortimentet kunne ikke hentes';
     setConnection(false, 'Ingen forbindelse til Cereal API');
-    showError(`${error.message} Tjek at API’et kører, og at adressen er korrekt. Lokal standardadresse: http://127.0.0.1:8000`);
+    showError(`${error.message} Tjek at API’et kører, og at databasen er tilgængelig.`);
   } finally {
     refreshButton.disabled = false;
   }
@@ -171,18 +163,5 @@ for (const control of [searchInput, typeFilter, manufacturerFilter, sortSelect])
   control.addEventListener('change', render);
 }
 refreshButton.addEventListener('click', loadCereals);
-apiForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const value = cleanBaseUrl(apiInput.value);
-  try {
-    const parsed = new URL(value);
-    if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('Brug en HTTP- eller HTTPS-adresse.');
-    apiInput.value = value;
-    localStorage.setItem('cereal-api-url', value);
-    loadCereals();
-  } catch (error) {
-    showError(error.message || 'Indtast en gyldig API-adresse.');
-  }
-});
 
 loadCereals();
